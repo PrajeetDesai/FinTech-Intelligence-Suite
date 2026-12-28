@@ -228,6 +228,22 @@ result, import. Nothing is stored in the project until you import.
   before the import.
 - **Rows that cannot be used** are listed with their row number and the reason. They are never dropped silently.
 
+### Files to try
+
+The sample files in [datasets/samples](datasets/samples) are loaded at the first start. The files in
+[datasets/test_files](datasets/test_files) were used to test the upload. Each has another layout, and all of them are synthetic.
+
+| Project | File | What it tests | Rows that can be used |
+|---|---|---|---|
+| UPI | `upi_other_layout_synthetic.csv` | Other column names, date and time in two columns, `₹` amounts, UPI IDs that are replaced with codes | 2,956 of 3,025. The other 69 have an unclear status |
+| UPI | `upi_october_payments_synthetic.csv` | The file in the pictures above | 3,000 of 3,000 |
+| AML | `aml_two_sheets_synthetic.xlsx` | An Excel file with the data on the second sheet, and two columns called "Account" | 2,933 of 2,933 |
+| Reconciliation | `recon_bank_statement_drcr_synthetic.csv` | Day-first dates and a Dr/Cr column | 252 of 252 |
+| Reconciliation | `recon_ledger_debit_credit_synthetic.xlsx` | Separate debit and credit columns | 254 of 254 |
+| Reconciliation | `recon_gateway_semicolon_synthetic.csv` | Semicolons between the columns | 256 of 256 |
+
+Upload the three reconciliation files together: with the bank statement as the base file, 81.3% of the records match.
+
 ### Dataset formats
 
 The column names below are examples. The ones in **bold** are needed, the others make the analysis richer.
@@ -408,6 +424,7 @@ backend/
   services/            what each project does, step by step
 datasets/
   samples/             the five synthetic sample files
+  test_files/          six more synthetic files in other layouts, to try the upload
   generators/          the code that makes them (python -m datasets.generate)
 frontend/              HTML, CSS and plain JavaScript, no build step
   css/, js/core/, js/shared/, js/upi/, js/aml/, js/reconciliation/, js/suite/
