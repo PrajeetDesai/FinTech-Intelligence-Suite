@@ -60,6 +60,132 @@ Options for `run.py`, `start.bat` and `start.sh`:
 | `--no-browser` | Do not open the browser |
 | `--host 0.0.0.0` | Let other computers connect. **There is no login**, so use this only on a network you trust |
 
+## Step by step, with pictures
+
+All pictures show the running application with its synthetic sample data. Click a picture to see it in full size.
+
+1. [Start and choose a project](#1-start-and-choose-a-project)
+2. [Add your own file](#2-add-your-own-file)
+3. [Work with UPI payments](#3-work-with-upi-payments)
+4. [Review money flows (AML)](#4-review-money-flows-aml)
+5. [Reconcile files](#5-reconcile-files)
+6. [Reports, history and quick search](#6-reports-history-and-quick-search)
+7. [Light theme and phone](#7-light-theme-and-phone)
+
+### 1. Start and choose a project
+
+Run `.\start.bat`. The browser opens the home page, with the latest figures of each project. The first time, wait about a
+minute until the sample data is ready. Then choose **UPI**, **AML** or **Reconciliation** at the top.
+
+![Home page with the three projects and their latest figures](docs/screenshots/home.webp)
+
+### 2. Add your own file
+
+The same steps work in every project. In **Data**, choose **Upload a file**, confirm that the file holds no real customer data,
+and pick a CSV or Excel file.
+
+![Data page with the upload area](docs/screenshots/upload-1.webp)
+
+Connect the columns. The suite suggests a column for each field, and you can change every choice.
+
+![Each field with its suggested column and first values](docs/screenshots/upload-2.webp)
+
+Select **Check the file**. You see how many rows can be used and what is wrong with the others. Then select **Import**.
+
+![Result of the check with the import button](docs/screenshots/upload-3.webp)
+
+The project opens your data at once.
+
+![The imported file, opened in the UPI project](docs/screenshots/upload-4.webp)
+
+### 3. Work with UPI payments
+
+**Overview:** the success rate and a dial of 24 hours. Each column is an hour, and its red foot shows the failed payments.
+
+![UPI overview with the 24-hour dial](docs/screenshots/upi-overview.webp)
+
+**Trends, Volume, Banks and Failures** show when, where and why payments fail. The filters at the top work on all of them.
+
+| Trends | Volume |
+|---|---|
+| ![Payments and their value over time](docs/screenshots/upi-trends.webp) | ![Payments compared with the expected level](docs/screenshots/upi-volume.webp) |
+| **Banks** | **Failures** |
+| ![Streams of payments between banks](docs/screenshots/upi-banks.webp) | ![Failure reasons and suspected outages](docs/screenshots/upi-failures.webp) |
+
+**Unusual payments:** each star is a payment that does not fit the usual habits. Select one to see why.
+
+![Unusual payments as stars](docs/screenshots/upi-unusual.webp)
+
+**Prediction:** fill in the sentence and select **Predict**. The needle shows the chance of failure, and the reasons follow below.
+
+![Chance of failure for one payment](docs/screenshots/upi-predict.webp)
+
+Under **Models** you train the models and compare their measured results.
+
+![Trained models with their test results](docs/screenshots/upi-models.webp)
+
+### 4. Review money flows (AML)
+
+**Overview:** each ray is an alert that waits for a person. An alert is a possible indicator, not proof of a crime.
+
+![AML overview, one ray for each alert](docs/screenshots/aml-overview.webp)
+
+**Network:** the accounts and the money between them. Zoom, drag, select an account, or replay the transfers over time.
+
+![Transfer network between accounts](docs/screenshots/aml-network.webp)
+
+**Alerts:** open an alert to see the money trail, the reasons and suggested checks. Then save your decision with a note.
+
+| List of alerts | One alert |
+|---|---|
+| ![List of alerts with filters](docs/screenshots/aml-alerts.webp) | ![Details of one alert](docs/screenshots/aml-alert.webp) |
+
+**Accounts** lists every account with its score. In **Rules and models** you set what counts as a pattern and run the analysis again.
+
+| Accounts | Rules and models |
+|---|---|
+| ![Accounts by risk score](docs/screenshots/aml-accounts.webp) | ![Settings of the analysis](docs/screenshots/aml-rules.webp) |
+
+### 5. Reconcile files
+
+In **New comparison**, choose two to six files, set the rules and select **Compare the files**.
+
+![Choosing the files and the rules](docs/screenshots/recon-run.webp)
+
+**Overview:** the part the two coins share is the part that matches. Below, you see where every record went.
+
+| Overview | Where every record went |
+|---|---|
+| ![Two coins that overlap by the share of matching records](docs/screenshots/recon-overview.webp) | ![Flow of matched and unmatched records](docs/screenshots/recon-flow.webp) |
+
+**Results:** go through the open items and accept or reject each possible match. Your decisions are kept.
+
+![Open items with accept and reject buttons](docs/screenshots/recon-results.webp)
+
+### 6. Reports, history and quick search
+
+In **Reports**, choose PDF, Excel or CSV. The file is downloaded, and a copy stays in the list.
+
+![Reports page](docs/screenshots/upi-reports.webp)
+
+Pages of a PDF report:
+
+![Pages of the UPI performance summary](docs/screenshots/report-pdf.webp)
+
+**History** lists everything that was done. **Ctrl+K** finds any section, dataset, account or payment.
+
+| History | Quick search |
+|---|---|
+| ![History of imports, training and reports](docs/screenshots/history.webp) | ![Command line opened with Ctrl+K](docs/screenshots/command.webp) |
+
+### 7. Light theme and phone
+
+The sun or moon at the top right switches the theme. The pages also fit a phone.
+
+![Home page in the light theme](docs/screenshots/home-day.webp)
+
+![Home, UPI, AML and Reconciliation on a phone](docs/screenshots/phone.webp)
+
 ## The pages
 
 The suite looks like an observatory, after the stone instruments of Jantar Mantar in Jaipur. Each project has its own instrument
@@ -287,6 +413,7 @@ frontend/              HTML, CSS and plain JavaScript, no build step
   css/, js/core/, js/shared/, js/upi/, js/aml/, js/reconciliation/, js/suite/
   img/                 the instruments by day and by night, made for this project with Blender
   vendor/              Chart.js and the Anek Latin font, stored locally
+docs/screenshots/      the pictures in this file
 storage/               created at run time: database, uploads, models, reports
 tests/                 automated tests
 ```
