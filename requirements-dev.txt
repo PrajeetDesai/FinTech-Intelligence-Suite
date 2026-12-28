@@ -1,0 +1,4 @@
+# Adds what the test suite needs on top of the runtime dependencies
+-r requirements.txt
+pytest==9.2.0
+httpx2==2.18.1

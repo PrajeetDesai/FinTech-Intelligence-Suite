@@ -1,0 +1,6 @@
+# Text is stored the same way everywhere. Each start file keeps the line endings its system needs.
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+# The sample files stay exactly as they were made.
+*.csv -text

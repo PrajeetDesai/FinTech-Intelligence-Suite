@@ -1,0 +1,895 @@
+/* AML: the eclipse of the overview and the chart of stars that is the network. */
+
+/* ------------------------------------------------------------ the eclipse */
+.horizon.open:has(.eclipse-scene) {
+  background: url("../img/grain.png"), radial-gradient(70% 78% at 50% 52%, color-mix(in oklab, var(--sky-3) 62%, var(--sky-1)), color-mix(in oklab, var(--sky-2) 60%, var(--ground)) 46%, var(--ground) 100%);
+}
+
+.eclipse-scene {
+  position: relative;
+  height: var(--hero);
+}
+
+.eclipse {
+  position: absolute;
+  inset: 0;
+}
+
+.eclipse-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.eclipse-core {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  justify-items: center;
+  width: calc(var(--disc, 180px) * 1.7);
+  color: #f5f2ff;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.eclipse-core strong {
+  font-size: calc(var(--disc, 180px) * 0.98);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+}
+
+.eclipse-core span {
+  max-width: 13ch;
+  margin-top: 0.7em;
+  font-size: calc(var(--disc, 180px) * 0.118);
+  font-weight: 560;
+  line-height: 1.15;
+}
+
+.eclipse-labels button {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  padding: 5px 8px 3px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  line-height: 1.15;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate(var(--shift-x, -50%), -50%);
+  transition: background-color 0.2s;
+}
+
+.eclipse-labels .left {
+  text-align: right;
+}
+
+.eclipse-labels strong {
+  font-size: clamp(1.15rem, 1.65vw, 1.85rem);
+  font-weight: 720;
+  font-stretch: 78%;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.2s;
+}
+
+.eclipse-labels button:hover strong,
+.eclipse-labels button:focus-visible strong {
+  text-decoration-color: currentColor;
+}
+
+.eclipse-labels span {
+  color: var(--ink-2);
+}
+
+.eclipse-left,
+.eclipse-right {
+  position: absolute;
+  bottom: 26px;
+  z-index: 1;
+  width: min(23vw, 400px);
+}
+
+.eclipse-left {
+  left: var(--gutter);
+}
+
+.eclipse-right {
+  right: var(--gutter);
+  display: grid;
+  gap: 16px;
+  width: min(27vw, 400px);
+}
+
+.eclipse-right .row {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.eclipse-right .btn {
+  padding-inline: 14px;
+  white-space: nowrap;
+}
+
+.eclipse-word {
+  font-size: clamp(1.1rem, 1.3vw, 1.42rem);
+  font-weight: 540;
+  font-stretch: 88%;
+  line-height: 1.26;
+}
+
+.eclipse-key {
+  display: flex;
+  gap: 8px 26px;
+}
+
+.eclipse-key li {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 9px;
+  align-items: center;
+}
+
+.eclipse-key i {
+  width: 5px;
+  height: 27px;
+  background: var(--key);
+  clip-path: polygon(0 100%, 100% 100%, 62% 0, 38% 0);
+}
+
+.eclipse-key strong {
+  font-size: 2.1rem;
+  font-weight: 740;
+  font-stretch: 77%;
+  line-height: 1;
+}
+
+.eclipse-key span {
+  grid-column: 2;
+  line-height: 1.1;
+}
+
+@media (max-width: 1040px) {
+  .eclipse-scene {
+    display: grid;
+    height: auto;
+    padding: 0 var(--gutter);
+  }
+  .eclipse {
+    position: static;
+  }
+  .eclipse-canvas {
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    height: clamp(320px, 100vh - 250px, min(112vw, 640px));
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .eclipse-core {
+    margin-top: calc(var(--top, 0px));
+  }
+  .eclipse-labels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+  }
+  .eclipse-labels button {
+    position: static;
+    transform: none;
+    text-align: left !important;
+    white-space: normal;
+    padding-left: 0;
+  }
+  .eclipse-left,
+  .eclipse-right {
+    position: static;
+    width: auto;
+    margin-top: 24px;
+  }
+}
+
+/* ------------------------------------------------------------ the network: a chart of stars */
+.graph-frame {
+  position: relative;
+  height: 100%;
+}
+
+.graph-frame canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.graph-frame canvas:active {
+  cursor: grabbing;
+}
+
+.graph-tip {
+  position: absolute;
+}
+
+.horizon.open:has(.chart-scene) {
+  background: url("../img/grain.png"), radial-gradient(64% 80% at 54% 48%, color-mix(in oklab, var(--sky-2) 74%, var(--ground)), var(--ground) 100%);
+}
+
+[data-theme="dark"] .horizon.open:has(.chart-scene) {
+  background: url("../img/grain.png"), radial-gradient(60% 78% at 54% 48%, #1c2340, #12131f 62%, var(--ground) 100%);
+}
+
+.chart-scene {
+  position: relative;
+  height: var(--hero);
+}
+
+.chart-sky {
+  position: absolute;
+  inset: 0;
+}
+
+.chart-desk,
+.chart-side,
+.chart-foot {
+  position: absolute;
+  z-index: 1;
+}
+
+.chart-desk {
+  left: var(--gutter);
+  bottom: 122px;
+  display: grid;
+  gap: 18px;
+  width: 278px;
+}
+
+.chart-count {
+  font-size: 1.7rem;
+  font-weight: 660;
+  font-stretch: 80%;
+  line-height: 1.02;
+}
+
+.chart-count strong {
+  font-size: 1.62em;
+  font-weight: 780;
+  font-stretch: 75%;
+}
+
+.chart-count + p {
+  max-width: 38ch;
+  margin-top: 8px;
+}
+
+.chart-choices {
+  display: grid;
+  gap: 12px;
+}
+
+.chart-choices .slider {
+  gap: 0;
+}
+
+.chart-choices .slider strong {
+  color: var(--ink);
+}
+
+.chart-choices .slider input {
+  height: 27px;
+}
+
+.chart-choices .segmented {
+  width: max-content;
+}
+
+.chart-side {
+  top: 104px;
+  right: var(--gutter);
+  display: grid;
+  gap: 16px;
+  width: 262px;
+}
+
+.chart-side.chosen {
+  width: 290px;
+  animation: appear 0.3s;
+}
+
+.chart-side h2 {
+  font-size: 2.5rem;
+  overflow-wrap: anywhere;
+}
+
+.partners {
+  display: grid;
+  margin-top: 6px;
+}
+
+.partners li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0 5px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.partners li:last-child {
+  border: 0;
+}
+
+.partners span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.partners svg {
+  width: 13px;
+  height: 13px;
+}
+
+.chart-foot {
+  right: var(--gutter);
+  bottom: 14px;
+  left: var(--gutter);
+  display: grid;
+  gap: 8px;
+}
+
+.chart-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 34px;
+}
+
+.chart-tools .legend {
+  margin: 0;
+}
+
+.chart-tools .row > .quiet {
+  white-space: nowrap;
+}
+
+.replay {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(190px, auto);
+  gap: 6px 20px;
+  align-items: center;
+}
+
+.replay-text {
+  display: grid;
+  line-height: 1.25;
+}
+
+.replay-text span {
+  color: var(--ink-2);
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-links {
+  max-height: 540px;
+}
+
+@media (max-width: 1040px) {
+  .chart-scene {
+    display: grid;
+    gap: 22px;
+    height: auto;
+    padding: 18px var(--gutter) 0;
+  }
+  .chart-sky,
+  .chart-desk,
+  .chart-side,
+  .chart-foot {
+    position: static;
+    width: auto;
+  }
+  .chart-desk {
+    display: contents;
+  }
+  .chart-sky {
+    order: 1;
+    height: clamp(340px, 100vh - 300px, min(116vw, 600px));
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .chart-side {
+    order: 2;
+  }
+  .chart-foot {
+    order: 3;
+  }
+  .chart-choices {
+    order: 4;
+  }
+  .chart-side.chosen {
+    width: auto;
+  }
+  .chart-tools {
+    justify-content: space-between;
+  }
+  .replay {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .replay input {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .replay > .btn:last-of-type {
+    justify-self: end;
+  }
+  .replay-text {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 1040px) {
+  .chart-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 30px;
+  }
+}
+
+/* ------------------------------------------------------------ the signs: every pattern as its own small constellation */
+.sign {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  overflow: visible;
+  fill: var(--ink);
+}
+
+.sign path {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.2;
+}
+
+.sign-line {
+  stroke-dasharray: 1;
+}
+
+.sign .sign-faint {
+  stroke-dasharray: 1.4 2.6;
+}
+
+.sign .sign-limit {
+  stroke: var(--accent);
+  stroke-dasharray: 4.5 3;
+}
+
+.sign-heart {
+  fill: var(--accent);
+}
+
+.sign-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+button:hover > .sign .sign-line,
+button:focus-visible > .sign .sign-line,
+tr:hover .sign-line,
+.item-head .sign-line {
+  animation: trace 0.9s var(--ease) backwards;
+}
+
+.item-head .sign-line {
+  animation-duration: 1.6s;
+}
+
+/* An atlas with one plate for each pattern that was found. */
+.atlas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  margin-top: 30px;
+  background: linear-gradient(var(--rule), var(--rule)) 0 0 / 100% 1.5px no-repeat;
+}
+
+.atlas button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 0 20px;
+  align-items: end;
+  padding: 34px 34px 30px 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: radial-gradient(130px 130px at 66px 100px, var(--wash-strong), transparent) 0 0 / 0 0 no-repeat;
+  text-align: left;
+  cursor: pointer;
+}
+
+.atlas button:hover,
+.atlas button:focus-visible {
+  background-size: 100% 100%;
+}
+
+.atlas .sign {
+  width: 132px;
+  height: 132px;
+}
+
+.atlas b {
+  font-size: clamp(4rem, 5.6vw, 6.4rem);
+  font-weight: 780;
+  font-stretch: 75%;
+  line-height: 0.74;
+}
+
+.atlas strong {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  font-size: 1.5rem;
+  font-weight: 680;
+  font-stretch: 82%;
+  line-height: 1.1;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.2s;
+}
+
+.atlas button:hover strong {
+  text-decoration-color: currentColor;
+}
+
+.atlas span {
+  grid-column: 1 / -1;
+  align-self: start;
+  max-width: 44ch;
+  margin-top: 6px;
+  color: var(--ink-2);
+  line-height: 1.38;
+}
+
+/* The same signs in one row choose what the list of alerts shows. */
+.pattern-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(118px, 1fr);
+  min-width: max-content;
+  box-shadow: inset 0 -1.5px 0 var(--hairline);
+}
+
+.pattern-strip button {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: 12px;
+  padding: 12px 18px 15px 6px;
+  border: 0;
+  background: none;
+  font-weight: 560;
+  line-height: 1.18;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pattern-strip button::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 0 6px;
+  height: 3.5px;
+  border-radius: 2px 2px 0 0;
+  background: var(--accent-fill);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.32s var(--ease);
+}
+
+.pattern-strip button[aria-pressed="true"]::after {
+  transform: none;
+}
+
+.pattern-strip .sign {
+  width: 58px;
+  height: 58px;
+  transition: opacity 0.25s;
+}
+
+.pattern-strip:has([aria-pressed="true"]) [aria-pressed="false"]:not(:hover) .sign {
+  opacity: 0.38;
+}
+
+.pattern-strip span {
+  max-width: 13ch;
+}
+
+.pattern-strip b {
+  color: var(--ink-2);
+  font-weight: 520;
+}
+
+.signed {
+  display: flex;
+  gap: 18px;
+}
+
+.signed .sign {
+  width: 38px;
+  height: 38px;
+  margin-top: 2px;
+}
+
+.item-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px 6vw;
+  align-items: center;
+}
+
+.item-head > .sign {
+  width: clamp(130px, 17vw, 300px);
+  height: clamp(130px, 17vw, 300px);
+  margin-right: 3vw;
+}
+
+.item-head > .sign path {
+  stroke-width: 0.6;
+}
+
+.rules legend:has(.sign) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rules .sign {
+  width: 40px;
+  height: 40px;
+}
+
+@media (max-width: 720px) {
+  .atlas button {
+    padding: 26px 0 24px;
+  }
+  .atlas .sign {
+    width: 104px;
+    height: 104px;
+  }
+  .item-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .item-head > .sign {
+    order: -1;
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* ------------------------------------------------------------ the scale of scores: a grain for every account */
+.scale-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  min-height: 2.6rem;
+  color: var(--ink-2);
+}
+
+.scale-reading strong {
+  color: var(--ink);
+  font-size: 1.7rem;
+  font-weight: 700;
+  font-stretch: 78%;
+  line-height: 1.1;
+}
+
+.scale-canvas {
+  width: 100%;
+  height: var(--tall, 260px);
+  cursor: pointer;
+}
+
+.scale-levels {
+  display: flex;
+  margin-top: 8px;
+}
+
+.scale-levels button {
+  position: relative;
+  display: grid;
+  flex: var(--part) 1 0;
+  justify-items: start;
+  min-width: 0;
+  padding: 16px 10px 10px 0;
+  border: 0;
+  background: none;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+}
+
+.scale-levels button::before {
+  content: "";
+  position: absolute;
+  inset: 0 3px auto 0;
+  height: 5px;
+  background: var(--key);
+  transform-origin: 50% 0;
+  transition: height 0.25s var(--ease), opacity 0.25s;
+}
+
+.scale-levels button:hover::before,
+.scale-levels button[aria-pressed="true"]::before {
+  height: 11px;
+}
+
+.scale-levels:has([aria-pressed="true"]) [aria-pressed="false"]:not(:hover)::before {
+  opacity: 0.3;
+}
+
+.scale-levels strong {
+  font-size: clamp(1.7rem, 3vw, 3.1rem);
+  font-weight: 740;
+  font-stretch: 76%;
+  line-height: 0.95;
+}
+
+.scale-levels [aria-pressed="true"] span {
+  font-weight: 680;
+}
+
+/* ------------------------------------------------------------ one account between those who pay it and those it pays */
+.passage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 23%) minmax(0, 1fr) minmax(0, 23%);
+  height: var(--tall);
+}
+
+.passage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.passage-side {
+  position: relative;
+  display: grid;
+  align-content: start;
+  line-height: 1.2;
+}
+
+.passage-side.left {
+  text-align: right;
+}
+
+.passage-side.right {
+  grid-column: 3;
+}
+
+.passage-total {
+  height: var(--above);
+  max-width: none;
+  color: var(--ink-2);
+}
+
+.passage-total strong {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 2.9vw, 3rem);
+  font-weight: 740;
+  font-stretch: 76%;
+  line-height: 1;
+}
+
+.passage-side > a,
+.passage-side > div {
+  display: grid;
+  align-content: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.passage-side > a > strong,
+.passage-side > div > strong {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  font-weight: 640;
+}
+
+.passage-side.left strong {
+  justify-content: flex-end;
+}
+
+.passage-side b {
+  overflow: hidden;
+  font-weight: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.passage-side > a:hover b,
+.passage-side > a:focus-visible b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.passage-side > a > span,
+.passage-side > div > span {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+.passage-side span > small {
+  font-size: inherit;
+}
+
+.passage-side strong > small {
+  flex: none;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  font-weight: 480;
+}
+
+.passage-side strong > small i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--key);
+}
+
+.passage-core {
+  position: absolute;
+  top: var(--middle);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  color: #ffffff;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.passage-core strong {
+  font-size: 4.6rem;
+  font-weight: 700;
+  font-stretch: 78%;
+  line-height: 0.82;
+}
+
+@media (max-width: 860px) {
+  .passage {
+    grid-template-columns: 104px minmax(0, 1fr) 104px;
+  }
+  .passage-side {
+    font-size: 0.86rem;
+  }
+  .passage-side > a > strong,
+  .passage-side > div > strong {
+    gap: 6px;
+    font-stretch: 84%;
+  }
+  .passage-side span > small {
+    display: none;
+  }
+  .passage-core strong {
+    font-size: 1.7rem;
+  }
+  .passage-core span:not(.sr-only) {
+    display: none;
+  }
+}

@@ -1,0 +1,912 @@
+/* What every page shares: the head of the page, the horizon with its title, the section scale and the command line. */
+
+/* ------------------------------------------------------------ masthead */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  color: var(--on-sky);
+}
+
+.masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ground);
+  box-shadow: 0 1px 0 var(--hairline);
+  opacity: 0.96;
+}
+
+@supports (animation-timeline: scroll()) {
+  .masthead::before {
+    opacity: 0; /* a page that cannot scroll never moves the timeline */
+    animation: masthead-ground linear both;
+    animation-timeline: scroll(root);
+    animation-range: 4px 34px;
+  }
+}
+
+@keyframes masthead-ground {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.96;
+  }
+}
+
+.masthead-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 52px);
+  min-height: 64px;
+  padding: 0 var(--gutter);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-stretch: 112%;
+  font-size: 0.97rem;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand svg {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.brand .coin {
+  transition: transform 0.5s var(--ease);
+}
+
+.brand:hover .coin {
+  transform: translateY(-2.5px);
+}
+
+.brand .cast-shape {
+  transform-origin: 20px 24px;
+  transform: skewX(calc(var(--sun-x) * 38deg)) scaleY(var(--sun-reach));
+}
+
+.site-nav {
+  display: flex;
+  gap: clamp(2px, 1.2vw, 20px);
+  margin-inline: auto;
+}
+
+.site-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 10px;
+  font-weight: 520;
+  text-decoration: none;
+}
+
+.site-nav svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  transition: transform 0.35s var(--ease);
+}
+
+.site-nav a:hover svg {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.site-nav span {
+  transition: font-stretch 0.3s var(--ease);
+}
+
+.site-nav a:hover {
+  color: inherit;
+}
+
+.site-nav a:hover span {
+  font-stretch: 112%;
+}
+
+.site-nav [aria-current] {
+  font-weight: 700;
+}
+
+.site-nav [aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 23px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--beam);
+  box-shadow: 0 0 9px 2px var(--beam);
+}
+
+.masthead-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.command-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px 0 14px;
+  border: 0;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--sky-1) 78%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, currentColor 22%, transparent);
+  cursor: pointer;
+  transition: box-shadow 0.2s, padding 0.3s var(--ease);
+}
+
+.command-button:hover {
+  padding-right: 22px;
+  box-shadow: 0 0 0 1px currentColor;
+}
+
+.command-button kbd {
+  font: 560 0.8rem/1 var(--font);
+  opacity: 0.75;
+}
+
+.command-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Day and night: the disc travels over a small arc. */
+.day-switch {
+  position: relative;
+  width: 54px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  overflow: clip;
+}
+
+.day-switch::before {
+  content: "";
+  position: absolute;
+  inset: auto 4px 10px;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.day-switch i {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 1px;
+  height: 36px;
+  transform-origin: 50% 100%;
+  transform: rotate(0deg);
+  transition: transform 0.7s var(--ease);
+}
+
+.day-switch i::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #f0a024;
+  box-shadow: 0 0 0 4px rgb(240 160 36 / 0.2);
+}
+
+.day-switch i.moon::before {
+  background: #dfe7ff;
+  box-shadow: inset -5px -1px 0 1px rgb(52 64 104 / 0.85), 0 0 0 4px rgb(180 200 255 / 0.13);
+}
+
+.day-switch i.moon {
+  transform: rotate(-100deg);
+}
+
+[data-theme="dark"] .day-switch i.sun {
+  transform: rotate(100deg);
+}
+
+[data-theme="dark"] .day-switch i.moon {
+  transform: rotate(0deg);
+}
+
+/* ------------------------------------------------------------ the horizon: sky, monument, standing title */
+/* One grid. The sky spans every row down to the title, so it always ends exactly where the letters stand. */
+.horizon {
+  --size: clamp(3.4rem, 8.6vw, 9.6rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: [full-start] var(--gutter) [text-start] minmax(0, 1fr) [text-end] var(--gutter) [full-end];
+  grid-template-rows: 64px auto auto minmax(calc(var(--size) * 0.98), 1fr) auto auto;
+  margin-top: -64px;
+  overflow: clip;
+  color: var(--on-sky);
+}
+
+.horizon > * {
+  grid-column: text;
+}
+
+.horizon > .sky {
+  position: relative;
+  grid-area: 1 / full / 5 / full;
+  z-index: -2;
+  min-height: 14.2vw;
+  background: linear-gradient(var(--sky-1), var(--sky-2) 46%, var(--sky-3) 82%, var(--sky-4));
+}
+
+.horizon > .floor {
+  grid-area: 5 / full / 7 / full;
+  z-index: -3;
+  background: linear-gradient(var(--floor), var(--ground) 92%);
+}
+
+/* The near ground and the foot of the monument melt into the page. */
+.horizon::after {
+  content: "";
+  grid-area: 5 / full / 7 / full;
+  z-index: -2;
+  background: linear-gradient(transparent, var(--ground) 94%);
+  pointer-events: none;
+}
+
+/* The sky thickens at the top, so that the words in the head stay readable where a monument stands behind them. */
+.horizon::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 92px;
+  background: linear-gradient(color-mix(in oklab, var(--sky-1) 80%, transparent) 52%, transparent);
+  pointer-events: none;
+}
+
+/* The pictures are 2000 x 480 with their horizon at 64.24%, which is where the sky ends. */
+.monument {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: calc(100% / 0.6424);
+  aspect-ratio: 2000 / 480;
+  background: no-repeat right / 100% 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 34%);
+  pointer-events: none;
+}
+
+[data-module="upi"] .monument {
+  background-image: url("../img/upi-day.webp");
+}
+
+[data-module="aml"] .monument {
+  background-image: url("../img/aml-day.webp");
+}
+
+[data-module="recon"] .monument {
+  background-image: url("../img/recon-day.webp");
+}
+
+[data-theme="dark"][data-module="upi"] .monument {
+  background-image: url("../img/upi-night.webp");
+}
+
+[data-theme="dark"][data-module="aml"] .monument {
+  background-image: url("../img/aml-night.webp");
+}
+
+[data-theme="dark"][data-module="recon"] .monument {
+  background-image: url("../img/recon-night.webp");
+}
+
+.where {
+  grid-row: 2;
+  padding-top: 14px;
+  line-height: 1.35;
+}
+
+.where a {
+  font-weight: 640;
+  text-decoration: none;
+}
+
+.where a:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.lede {
+  grid-row: 3;
+  max-width: 50ch;
+  padding-bottom: 14px;
+  line-height: 1.36;
+}
+
+.title-line {
+  position: relative;
+  grid-row: 4;
+  align-self: end;
+  width: fit-content;
+  font-size: var(--size);
+  line-height: 0.7;
+}
+
+/* At night the light behind the letters is dimmed, so that they stay readable where the sky is brightest. */
+[data-theme="dark"] .title-line::before {
+  content: "";
+  position: absolute;
+  inset: -0.4em -3.4em 0 calc(var(--gutter) * -1);
+  z-index: -1;
+  background: linear-gradient(90deg, var(--sky-1) calc(100% - 3.5em), color-mix(in oklab, var(--sky-1) 62%, transparent) calc(100% - 2.3em), color-mix(in oklab, var(--sky-1) 18%, transparent) calc(100% - 1em), transparent);
+  opacity: 0.56;
+  mask-image: linear-gradient(transparent, #000 66%);
+  pointer-events: none;
+}
+
+/* With this line height the baseline is the lower edge of the box. */
+.title {
+  overflow: clip;
+  overflow-clip-margin: 3px;
+  font-size: inherit;
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: inherit;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  text-wrap: nowrap;
+  view-transition-name: title;
+}
+
+.title > span {
+  display: block;
+  animation: rise 0.62s var(--ease) both;
+}
+
+/* The shadow of standing letters. Its direction and length follow the time of day. */
+.cast {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cast-color, #2a1420);
+  opacity: 0.34;
+  transform-origin: 0 100%;
+  transform: skewX(calc(var(--sun-x) * 46deg)) scaleY(calc(var(--sun-reach) * -0.86));
+  mask-image: linear-gradient(transparent 6%, #000);
+  animation: cast-in 0.7s 0.12s var(--ease) both;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes cast-in {
+  from {
+    opacity: 0;
+    transform: skewX(calc(var(--sun-x) * 46deg)) scaleY(0);
+  }
+}
+
+[data-theme="dark"] .cast {
+  --cast-color: #000;
+  opacity: 0.6;
+}
+
+.foreground {
+  grid-row: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-end;
+  gap: 8px 20px;
+  min-height: calc(var(--size) * 0.36 + 66px);
+  color: var(--ink);
+}
+
+.source-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+}
+
+.source-pick select {
+  max-width: 44ch;
+  min-height: 38px;
+  padding-left: 0;
+  background-color: transparent;
+  font-weight: 640;
+}
+
+.serial {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+/* On an overview the scene takes the place of the title, which stays for screen readers. */
+.scene {
+  grid-area: 1 / full / 7 / full;
+}
+
+.horizon:not(.open) .scene {
+  display: none;
+}
+
+.horizon.open {
+  --hero: clamp(560px, 100vh - var(--limb) - 12px, 940px);
+  background: url("../img/grain.png"), linear-gradient(var(--sky-1), color-mix(in oklab, var(--sky-2) 55%, var(--ground)) 190px, var(--ground) 470px);
+}
+
+/* By day the small words above a picture stand on blue sky, which needs a darker ink. */
+:root:not([data-theme="dark"]) .horizon.open {
+  --ink-2: #443d46;
+  --stamp: #7d1a15;
+}
+
+.horizon.open .scene {
+  min-height: var(--hero);
+}
+
+.horizon.open :is(.sky, .floor),
+.horizon.open::before,
+.horizon.open::after {
+  display: none;
+}
+
+.horizon.open .monument {
+  display: none;
+}
+
+.horizon.open .title-line {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.horizon.open .lede {
+  display: none;
+}
+
+.horizon.open .where,
+.horizon.open .foreground {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+}
+
+.horizon.open .foreground {
+  grid-row: 3;
+  align-content: flex-start;
+  max-width: 470px;
+  min-height: 0;
+  padding: 0;
+}
+
+@media (max-width: 1040px) {
+  .horizon.open .scene {
+    grid-row: 4;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .site-nav .long {
+    display: none;
+  }
+  .command-button kbd,
+  .command-button span,
+  .jobs-word {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .brand span {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .masthead-inner {
+    gap: 4px;
+    min-height: 56px;
+  }
+  .site-nav {
+    flex: 1;
+    justify-content: space-evenly;
+    margin: 0;
+    gap: 0;
+  }
+  .site-nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: 0 5px;
+    font-size: 0.78rem;
+    line-height: 1;
+  }
+  .site-nav svg {
+    width: 24px;
+    height: 24px;
+  }
+  .site-nav [aria-current]::after {
+    left: 50%;
+    bottom: 1px;
+  }
+  .command-button {
+    min-width: 40px;
+    justify-content: center;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .day-switch {
+    width: 42px;
+  }
+  .horizon {
+    --size: clamp(3.4rem, 18vw, 6rem);
+    grid-template-rows: 56px auto 0 minmax(calc(var(--size) * 1.9), 1fr) auto auto;
+    margin-top: -56px;
+  }
+  .horizon.open {
+    grid-template-rows: 56px auto auto auto;
+  }
+  .monument {
+    right: -90px;
+    height: calc(84% / 0.6424);
+    top: 16%;
+    mask-image: linear-gradient(90deg, transparent, #000 34%), linear-gradient(#000 64%, transparent 80%); /* its foot fades where the words begin */
+    mask-composite: intersect;
+  }
+  .title-line.long {
+    font-size: calc(var(--size) * 0.74);
+  }
+  .title-line.long .title {
+    max-width: calc(100vw - 2 * var(--gutter));
+    line-height: 0.82;
+    text-wrap: balance;
+  }
+  .title-line.long .title > span {
+    margin-bottom: -0.06em;
+  }
+  .lede {
+    grid-row: 5;
+    padding: calc(var(--size) * 0.36) 0 0;
+    color: var(--ink);
+  }
+  .foreground {
+    grid-row: 6;
+    justify-content: flex-start;
+    min-height: 0;
+    padding-block: 10px 4px;
+  }
+  .source-pick select {
+    max-width: calc(100vw - 2 * var(--gutter));
+    padding-left: 0;
+  }
+}
+
+/* ------------------------------------------------------------ the limb: sections on a graduated scale */
+.limb {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 25;
+  height: var(--limb);
+  background: linear-gradient(transparent, var(--ground) 15px);
+  view-transition-name: limb;
+}
+
+.limb canvas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 34px;
+  pointer-events: none;
+}
+
+.limb-track {
+  position: relative;
+  display: flex;
+  height: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 10px var(--gutter) 0;
+  scrollbar-width: none;
+}
+
+.limb-track::-webkit-scrollbar {
+  display: none;
+}
+
+.limb-track > div {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: space-between;
+  max-width: 1720px;
+  margin-inline: auto;
+}
+
+.limb a {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  height: 100%;
+  padding: 9px clamp(9px, 1vw, 18px) 0;
+  color: var(--ink-2);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s, transform 0.3s var(--ease);
+}
+
+.limb a:hover {
+  color: var(--ink);
+  transform: translateY(-3px);
+}
+
+.limb [aria-current] {
+  color: var(--ink);
+  font-weight: 740;
+}
+
+.limb a:focus-visible {
+  outline-offset: -4px;
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 21px;
+  height: 19px;
+  padding: 1px 5px 0;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--critical) 88%, #000);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 680;
+  line-height: 1;
+}
+
+@media (min-width: 721px) and (max-width: 900px) {
+  .limb a {
+    padding-inline: 6px;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .limb-track {
+    padding-top: 6px;
+    scroll-snap-type: x proximity;
+  }
+  .limb a {
+    padding-inline: 14px;
+  }
+}
+
+/* ------------------------------------------------------------ the command line */
+.command {
+  width: min(860px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(680px, 84vh);
+  margin: 9vh auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: var(--lift);
+  overflow: hidden;
+}
+
+.command[open] {
+  display: flex;
+  flex-direction: column;
+  animation: command-in 0.3s var(--ease);
+}
+
+@keyframes command-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.command input {
+  width: 100%;
+  padding: 22px 28px 14px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: clamp(1.7rem, 4.2vw, 2.9rem);
+  font-weight: 640;
+  font-stretch: 78%;
+  line-height: 1.1;
+}
+
+.command input::placeholder {
+  color: var(--ink-3);
+  opacity: 0.65;
+}
+
+.command-scale {
+  height: 9px;
+  margin: 0 28px;
+}
+
+.command-list {
+  overflow-y: auto;
+  padding: 8px 14px 14px;
+}
+
+.command-list h3 {
+  padding: 14px 14px 5px;
+  font-size: 0.92rem;
+  font-weight: 560;
+  font-stretch: 100%;
+  color: var(--ink-2);
+}
+
+.command-list li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.command-list li > svg {
+  width: 22px;
+  height: 22px;
+}
+
+.command-list li strong {
+  font-weight: 600;
+}
+
+.command-list li span {
+  color: var(--ink-2);
+}
+
+.command-list [aria-selected="true"] {
+  background: var(--accent-fill);
+  color: var(--accent-on);
+}
+
+.command-list [aria-selected="true"] span {
+  color: inherit;
+}
+
+.command-none {
+  padding: 22px 28px 30px;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------ jobs and foot */
+.jobs-anchor {
+  position: relative;
+}
+
+/* Like the search box beside it, so that it stays readable in front of a monument. */
+.masthead .jobs-button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--sky-1) 78%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, currentColor 22%, transparent);
+}
+
+.masthead .jobs-button:hover {
+  box-shadow: 0 0 0 1px currentColor;
+}
+
+.jobs-button .spinner {
+  margin: 0;
+}
+
+.jobs-tray {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(340px, 86vw);
+  padding: 18px 20px;
+  border-radius: 4px;
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: var(--lift);
+}
+
+.jobs-tray ul {
+  display: grid;
+  gap: 16px;
+}
+
+.jobs-tray .progress {
+  margin-block: 7px 5px;
+}
+
+@media (max-width: 440px) {
+  .masthead:has(.jobs-button:not([hidden])) .brand {
+    display: none; /* makes room for the number of jobs while they run */
+  }
+}
+
+@media (max-width: 720px) {
+  .masthead-tools {
+    gap: 2px;
+  }
+  .jobs-anchor {
+    position: static;
+  }
+  .jobs-tray {
+    right: var(--gutter);
+  }
+  /* The number stands inside the turning ring. */
+  .masthead .jobs-button {
+    position: relative;
+    justify-content: center;
+    width: 34px;
+    min-height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    box-shadow: none;
+    font-size: 0.86rem;
+  }
+  .masthead .jobs-button .spinner {
+    position: absolute;
+    inset: 1px;
+    width: auto;
+    height: auto;
+  }
+}
+
+.footer {
+  padding: 0 var(--gutter) 18px;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-top: 16px;
+}
+
+@media print {
+  .masthead,
+  .limb,
+  .footer {
+    display: none;
+  }
+}

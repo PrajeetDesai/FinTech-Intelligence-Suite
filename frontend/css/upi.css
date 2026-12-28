@@ -1,0 +1,696 @@
+/* UPI: the court of hours. */
+
+/* ------------------------------------------------------------ the dial */
+.dial-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr);
+  height: var(--hero);
+  padding: 64px 0 0 var(--gutter);
+  background: radial-gradient(46% 62% at 67% 56%, color-mix(in oklab, var(--beam) 13%, transparent), transparent);
+  pointer-events: none;
+}
+
+.dial-scene > * > * {
+  pointer-events: auto;
+}
+
+.dial-side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(18px, 3.4vh, 38px);
+  min-width: 0;
+  padding: 76px 0 22px;
+}
+
+.dial-words {
+  display: grid;
+  gap: 16px;
+}
+
+.giant strong {
+  display: block;
+  margin-left: -0.03em;
+  font-size: clamp(6.4rem, 15.4vw, 18.6rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.74;
+  letter-spacing: -0.028em;
+  white-space: nowrap;
+}
+
+.giant > span {
+  display: block;
+  margin-top: 0.5em;
+  font-size: clamp(1.7rem, 2.9vw, 3.2rem);
+  font-weight: 700;
+  font-stretch: 78%;
+  line-height: 1;
+}
+
+.dial-note {
+  max-width: 48ch;
+  color: var(--ink-2);
+}
+
+.dial-note .delta {
+  display: inline;
+}
+
+.dial-note .delta svg {
+  display: inline;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+
+.dial-stage {
+  min-width: 0;
+}
+
+.dial-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.dial-desk {
+  display: grid;
+  gap: 12px;
+  max-width: 540px;
+}
+
+.dial-reading {
+  display: grid;
+  line-height: 1.25;
+}
+
+.dial-reading strong {
+  color: var(--accent);
+  font-size: clamp(1.6rem, 2.3vw, 2.4rem);
+  font-weight: 740;
+  font-stretch: 78%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.dial-table {
+  position: absolute;
+  inset: 90px var(--gutter) 20px 46%;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.dial-table th {
+  position: sticky;
+  top: 0;
+  background: var(--ground);
+}
+
+.dial-table td {
+  padding-block: 5px 4px;
+}
+
+/* A low window, as on a small laptop */
+@media (min-width: 1041px) and (max-height: 800px) {
+  .dial-side {
+    gap: 12px;
+    padding: 70px 0 8px;
+  }
+  .dial-words {
+    gap: 10px;
+  }
+  .giant strong {
+    font-size: min(15.4vw, 23vh);
+  }
+  .giant > span {
+    font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+    margin-top: 0.42em;
+  }
+  .dial-desk {
+    gap: 6px;
+  }
+  .dial-reading {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 1040px) {
+  .dial-scene {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    padding: 0 var(--gutter);
+  }
+  .dial-stage {
+    position: relative;
+    order: 2;
+    height: min(74vw, 620px);
+    margin: 0 calc(-1 * var(--gutter));
+  }
+  .dial-side {
+    display: contents;
+  }
+  .dial-words {
+    order: 1;
+    margin-top: 34px;
+  }
+  .dial-desk {
+    order: 3;
+    max-width: none;
+    padding-bottom: 14px;
+  }
+  .dial-table {
+    inset: 10px var(--gutter);
+  }
+}
+
+.top-note {
+  margin: 8px 0 20px;
+}
+
+/* ------------------------------------------------------------ trends: a range of mountains and its reflection */
+.land {
+  position: relative;
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.land-canvas {
+  width: 100%;
+  height: 524px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.land-canvas:focus-visible,
+.range-canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+.land-reading {
+  position: absolute;
+  left: var(--gutter);
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+  max-width: 74vw;
+  pointer-events: none;
+}
+
+.land-reading strong {
+  font-size: 1.5rem;
+  font-weight: 720;
+  font-stretch: 80%;
+}
+
+.land-reading span {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Volume uses the same frame for its field of hours. */
+.hours-canvas {
+  width: 100%;
+  height: var(--tall, 780px);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.hours-canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+.hours-move {
+  display: grid;
+  gap: 4px;
+  margin: 14px var(--gutter) 0;
+}
+
+.ranges {
+  position: relative;
+}
+
+.range-canvas {
+  width: 100%;
+  height: var(--tall);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.range-rows > div {
+  position: absolute;
+  inset: var(--y) 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  line-height: 1.2;
+  text-shadow: 0 0 5px var(--ground), 0 0 5px var(--ground), 0 0 3px var(--ground);
+  transform: translateY(calc(-100% - 5px));
+  pointer-events: none;
+}
+
+.range-rows .num {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-stretch: 78%;
+}
+
+@media (max-width: 720px) {
+  .land-reading {
+    position: static;
+    align-content: start;
+    max-width: none;
+    min-height: 4.6rem;
+    margin-inline: var(--gutter);
+  }
+  .land-reading strong {
+    width: 100%;
+    font-size: 1.2rem;
+  }
+}
+
+/* ------------------------------------------------------------ banks: ribbons between payer and payee banks */
+.strings {
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+.strings-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  min-height: 2.1em;
+  padding-inline: var(--gutter);
+}
+
+.strings-reading strong {
+  font-size: 1.5rem;
+  font-weight: 720;
+  font-stretch: 80%;
+}
+
+.strings-ends {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px var(--gutter) 0;
+  color: var(--ink-2);
+  font-size: 0.93rem;
+}
+
+.strings-field {
+  position: relative;
+}
+
+.strings-canvas {
+  width: 100%;
+  height: var(--tall, 600px);
+  touch-action: pan-y;
+}
+
+.strings-bank {
+  position: absolute;
+  left: var(--gutter);
+  top: var(--y, 0);
+  display: grid;
+  width: var(--words, 200px);
+  padding: 3px 0 2px;
+  border: 0;
+  background: none;
+  line-height: 1.18;
+  text-align: left;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.25s, transform 0.3s var(--ease);
+}
+
+.strings-bank.payee {
+  right: var(--gutter);
+  left: auto;
+  text-align: right;
+}
+
+.strings-bank strong {
+  font-size: 1.16rem;
+  font-weight: 660;
+  font-stretch: 86%;
+}
+
+.strings-bank span {
+  color: var(--ink-2);
+  font-size: 0.89rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.strings-bank.dim {
+  opacity: 0.38;
+}
+
+.strings-bank:hover strong,
+.strings-bank:focus-visible strong {
+  text-decoration: underline 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.strings-ground {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  color: var(--ink-2);
+  font-size: 0.93rem;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 760px) {
+  .strings-bank strong {
+    font-size: 0.93rem;
+    font-stretch: 78%;
+  }
+  .strings-bank span {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ unusual payments: a sky of stars */
+.sky-canvas {
+  width: 100%;
+  height: 570px;
+  touch-action: pan-y;
+}
+
+.kinds {
+  margin-bottom: 14px;
+}
+
+/* ------------------------------------------------------------ prediction: a sentence with gaps, and an instrument that answers */
+.ask-court {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 34px clamp(30px, 5vw, 96px);
+  align-items: start;
+}
+
+.sentence {
+  display: grid;
+  gap: 26px;
+}
+
+.sentence > p {
+  font-size: clamp(1.8rem, 3.2vw, 3.3rem);
+  font-weight: 740;
+  font-stretch: 78%;
+  line-height: 1.38;
+  text-wrap: wrap;
+}
+
+.sentence > .more {
+  color: var(--ink-2);
+  font-size: clamp(1.2rem, 1.75vw, 1.75rem);
+  font-weight: 560;
+  font-stretch: 86%;
+  line-height: 1.62;
+}
+
+.sentence :is(input, select) {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  min-height: 0;
+  padding: 0 0.1em 0;
+  border: 0;
+  border-bottom: 2.5px solid var(--accent-fill);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--accent);
+  font: inherit;
+  line-height: 1.16;
+  field-sizing: content;
+  transition: background-color 0.2s;
+}
+
+.sentence .more :is(input, select) {
+  border-bottom-width: 1.5px;
+}
+
+.sentence select {
+  padding-right: 0.86em;
+  background-position: right 0.36em top 56%, right 0.1em top 56%;
+  background-size: 0.27em 0.27em;
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(-45deg, transparent 50%, var(--accent) 50%);
+}
+
+.sentence select option {
+  font-size: 1rem;
+  font-weight: 460;
+}
+
+.sentence :is(input, select):hover {
+  background-color: var(--wash);
+}
+
+.sentence input[type="datetime-local"] {
+  width: 8.3em;
+}
+
+.sentence ::-webkit-calendar-picker-indicator {
+  width: 0.62em;
+  height: 0.62em;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.sentence input[type="number"] {
+  min-width: 3ch;
+  appearance: textfield;
+}
+
+.sentence input[type="number"]::-webkit-inner-spin-button {
+  display: none;
+}
+
+.sentence input::placeholder {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.ask-model {
+  color: var(--ink-2);
+  font-size: 1.15rem;
+}
+
+.btn.large {
+  min-height: 56px;
+  padding-inline: 34px;
+  font-size: 1.32rem;
+  font-weight: 700;
+  font-stretch: 86%;
+}
+
+.answer {
+  display: grid;
+  gap: 16px;
+}
+
+.gauge-canvas {
+  width: 100%;
+  height: clamp(300px, 25vw, 400px);
+}
+
+.gauge-words {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-height: 176px;
+  text-align: center;
+}
+
+.gauge-words .quiet {
+  max-width: 46ch;
+}
+
+.gauge-number {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.gauge-number strong {
+  font-size: clamp(3.8rem, 6vw, 6.4rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+
+.gauge-number > span {
+  font-size: 1.3rem;
+  font-weight: 620;
+  font-stretch: 86%;
+}
+
+.gauge-names {
+  text-align: center;
+}
+
+@media (max-width: 1040px) {
+  .ask-court {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .gauge-canvas {
+    height: 226px;
+  }
+}
+
+/* ------------------------------------------------------------ the way of one payment */
+.route {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  line-height: 1.3;
+}
+
+.route > svg {
+  grid-column: 1 / -1;
+  width: 100%;
+  overflow: visible;
+}
+
+.route path {
+  fill: none;
+}
+
+.route .route-ground {
+  stroke: var(--rule);
+  stroke-width: 1.4;
+}
+
+.route .route-stop {
+  fill: var(--ink);
+}
+
+.route-rise,
+.route-fall {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-dasharray: 100;
+  animation: route-draw 0.9s 0.25s linear backwards;
+}
+
+.route-fall {
+  animation-delay: 1.15s;
+}
+
+.failed .route-rise {
+  stroke: var(--critical);
+}
+
+.failed .route-fall {
+  stroke: var(--rule);
+  stroke-dasharray: 1.4 3;
+  animation: none;
+}
+
+@keyframes route-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+.route-coin {
+  offset-path: path("M34 138C170 -18 430 -18 566 138");
+  offset-rotate: 0deg;
+  offset-distance: 100%;
+  animation: route-across 1.8s 0.25s linear backwards;
+}
+
+.route-coin circle {
+  fill: var(--accent-fill);
+}
+
+.route-coin text {
+  fill: var(--accent-on);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.failed .route-coin {
+  offset-distance: 0%;
+  animation: route-back 2.3s 0.25s var(--ease) backwards;
+}
+
+@keyframes route-across {
+  from {
+    offset-distance: 0%;
+  }
+}
+
+@keyframes route-back {
+  0% {
+    offset-distance: 0%;
+  }
+  45%,
+  52% {
+    offset-distance: 50%;
+  }
+}
+
+.route-amount {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: max-content;
+  padding-top: 9.5%;
+  transform: translateX(-50%);
+}
+
+.route-amount strong {
+  font-size: clamp(1.7rem, 5vw, 2.7rem);
+  font-weight: 740;
+  font-stretch: 77%;
+  line-height: 1;
+}
+
+.route-end {
+  display: grid;
+}
+
+.route-end strong {
+  font-size: 1.15rem;
+  font-weight: 660;
+}
+
+.route-end:last-child {
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .route-amount {
+    gap: 4px;
+    padding-top: 5.5%;
+  }
+}
+
+/* a finger needs more room than a mouse */
+@media (max-width: 720px), (pointer: coarse) {
+  .strings-bank {
+    padding-block: 5px 4px;
+  }
+  .sentence .more :is(select, input),
+  .ask-model select {
+    min-height: 32px;
+  }
+}
