@@ -1,4 +1,4 @@
-# FinTech Intelligence Suite
+# FinTech Intelligence Platform
 
 Three independent data science projects in one local web application:
 
